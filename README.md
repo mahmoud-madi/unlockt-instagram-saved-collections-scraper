@@ -103,7 +103,7 @@ Creators, art directors, media buyers, and creative studios save thousands of Re
   <img src="./assets/unlockt_ai_search_showcase.png" alt="Unlockt HyperSearch v3 Offline Multimodal AI Search" width="100%" />
 </div>
 
-- **100% Offline 512d CLIP Visual Embeddings:** Powered by `@huggingface/transformers` + `@lancedb/lancedb` — search visually (`"red bikini beach sunlight"`, `"luxury editorial lighting"`, `"minimalist product shot"`) or drag-and-drop any reference frame for **Reverse Image Visual Search** without spending a cent on cloud tokens.
+- **100% Offline 512d CLIP Visual Embeddings:** Powered by `@huggingface/transformers` + `@lancedb/lancedb` — search visually (`"minimalist editorial lighting"`, `"luxury product photography"`, `"cinematic studio shadows"`) or drag-and-drop any reference frame for **Reverse Image Visual Search** without spending a cent on cloud tokens.
 - **Exact-Phrase-First Tiered Ranking:** Combines exact phrase matching, stemmed NLP (`natural`), fuzzy matching (`fuse.js`), deterministic **HSV Foreground Color** indexing, on-frame OCR (`tesseract.js`), and multi-language tokenization (**11 languages** including English, Arabic, Russian, CJK, French, Spanish).
 - **Explainable Match Chips:** Every card surfaces *why* it matched (Caption, Semantic CLIP score %, Dominant Color %, Collection tag).
 
