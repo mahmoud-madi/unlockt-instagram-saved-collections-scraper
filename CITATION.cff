@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use Unlockt in research, creator analytics, or archiving workflows, please cite it using the metadata below."
+title: "Unlockt — Instagram Saved Collections Scraper (Reels, Posts & Carousels)"
+version: 8.0.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper"
+url: "https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/"
+authors:
+  - family-names: "Madi"
+    given-names: "Mahmoud"
+    affiliation: "Premier Tech | For Integrated Solutions & VOXO AI"
+keywords:
+  - instagram-saved-collections-scraper
+  - instagram-reels-downloader
+  - instagram-carousel-downloader
+  - local-first
+  - clip-visual-search
+  - model-context-protocol
+

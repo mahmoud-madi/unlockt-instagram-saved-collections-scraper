@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlockt v8.0 — Instagram Saved Collections Scraper (Reels, Posts &amp; Carousels)</title>
+  <meta name="description" content="100% private, local-first Instagram Saved Collections Scraper (Chrome Extension MV3 + Node.js Vault). Download Reels, Posts, Multi-Slide Carousels &amp; Audio offline with CLIP Visual Search, 3D Space, Viral Outliers, 9:16 Reel Studio &amp; Visual Lead Cleaner." />
+  <meta name="keywords" content="Instagram Saved Collections Scraper, Chrome Extension Manifest V3, Download Instagram Reels Offline, Instagram Carousel Downloader, Local CLIP Visual Search, Instagram Archive Tool, Open Source Creator OS" />
+  <meta name="author" content="Mahmoud Madi — Premier Tech &amp; VOXO AI" />
+  <link rel="canonical" href="https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Unlockt v8.0 — Instagram Saved Collections Scraper (Reels, Posts &amp; Carousels)" />
+  <meta property="og:description" content="Extract, preserve, and visually search your Instagram Saved Collections 100% locally. Zero passwords, zero cloud servers." />
+  <meta property="og:url" content="https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/" />
+  <meta property="og:image" content="https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/assets/unlockt_social_preview.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Unlockt v8.0 — Instagram Saved Collections Scraper" />
+  <meta name="twitter:description" content="Local-first Chrome MV3 Extension + Node.js Vault for Reels, Posts, Carousels, Offline CLIP Visual Search &amp; 3D Galaxy." />
+  <meta name="twitter:image" content="https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/assets/unlockt_social_preview.png" />
+
+  <!-- LLM / AI Bot Discovery -->
+  <link rel="alternate" type="text/plain" title="LLM Context Summary" href="./llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLM Full Documentation" href="./llms-full.txt" />
+
+  <!-- Structured Data (GEO / AEO / SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Unlockt — Instagram Saved Collections Scraper (Reels, Posts & Carousels)",
+        "alternateName": ["Unlockt Creator OS", "Unlockt Saved Collections Scraper"],
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Browser Extension & Local Media Archiver",
+        "operatingSystem": "Windows, macOS, Linux",
+        "softwareVersion": "8.0.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/",
+        "downloadUrl": "https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper",
+        "screenshot": "https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/assets/unlockt_dashboard_showcase.png",
+        "author": {
+          "@type": "Person",
+          "name": "Mahmoud Madi",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "Premier Tech & VOXO AI"
+          }
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Instagram Saved Collections Scraper via Manifest V3 Chrome Extension",
+          "Full HD Reels (9:16 MP4 + Audio), Single Image Posts, and Multi-Slide Carousels offline backup",
+          "Offline 512d CLIP Visual Search + LanceDB Vector Indexing + HSV Color Grounding + OCR",
+          "Interactive 3D Space Galaxy (Planets, Sphere, Spiral, 3D Wall via Three.js)",
+          "Multi-Baseline Viral Outlier Analytics (vs Creator, vs Niche, vs Archive)",
+          "9:16 Cinema Reel Studio (60fps 1080x1920 H.264 MP4 mastering via FFmpeg)",
+          "Brand Leads CRM, Lead Hunter Staging Pool & 3D Visual Lead Cleaner",
+          "Built-in Local JSON-RPC MCP Server (/api/mcp)"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Unlockt require my Instagram password or upload my cookies to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Unlockt runs 100% locally on your machine. The Chrome Extension (Manifest V3) uses your active browser session strictly inside Chrome and sends extracted metadata directly to your local server at http://localhost:3000."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Instagram saved formats can Unlockt scrape and cache offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlockt archives Reels (including full HD MP4 video and audio track metadata), Single Image Posts, Multi-Slide Carousels (every slide), captions, metrics, thumbnails, and collection folder structures."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AI visual search completely free and offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlockt runs 512d CLIP vision-language embeddings, LanceDB vector search, HSV color indexing, and Tesseract OCR locally on your computer with zero cloud API fees."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Set Up Unlockt Instagram Saved Collections Scraper Locally",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Clone & Install", "text": "Clone the GitHub repository and run npm install with Node.js 18+." },
+          { "@type": "HowToStep", "position": 2, "name": "Start Local Vault", "text": "Run npm start to launch the private Express server on http://localhost:3000." },
+          { "@type": "HowToStep", "position": 3, "name": "Load MV3 Extension", "text": "Open chrome://extensions, enable Developer Mode, and click Load unpacked on the extension/ folder." },
+          { "@type": "HowToStep", "position": 4, "name": "Sync Collections", "text": "Open instagram.com, click the Unlockt popup icon, choose Sync New or select specific folders, and explore locally." }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #08090f;
+      --surface: #11131f;
+      --surface-2: rgba(255, 255, 255, 0.035);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --pink: #e1306c;
+      --orange: #f56040;
+      --violet: #8b5cf6;
+      --emerald: #10b981;
+      --grad: linear-gradient(135deg, #f58529 0%, #dd2a7b 50%, #8134af 100%);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(900px 500px at 15% -5%, rgba(221, 42, 123, 0.16), transparent 65%),
+        radial-gradient(800px 500px at 85% 10%, rgba(129, 52, 175, 0.16), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: #f9a8d4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(8, 9, 15, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: #fff; }
+    .brand-dot { width: 28px; height: 28px; border-radius: 8px; background: var(--grad); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.9rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      border: 1px solid var(--border); color: #fff; background: var(--surface-2);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(249, 168, 212, 0.45); text-decoration: none; }
+    .btn-primary { background: var(--grad); border: none; box-shadow: 0 10px 30px rgba(221, 42, 123, 0.28); }
+
+    /* Hero */
+    .hero { padding: 56px 0 36px; text-align: center; }
+    .pill {
+      display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 0.78rem;
+      font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      background: rgba(225, 48, 108, 0.14); border: 1px solid rgba(225, 48, 108, 0.4); color: #f9a8d4;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      line-height: 1.12; margin: 0 auto 18px; max-width: 920px; letter-spacing: -0.025em;
+    }
+    .grad-text { background: linear-gradient(135deg, #fff 15%, #f9a8d4 60%, #fb923c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { max-width: 740px; margin: 0 auto 28px; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 36px; }
+    .hero-img {
+      width: 100%; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 740px; margin: 0 auto 40px; }
+    .sec-head h2 { font-size: clamp(1.55rem, 2.8vw, 2.2rem); margin: 0 0 10px; letter-spacing: -0.02em; }
+    .sec-head p { color: var(--muted); margin: 0; }
+
+    /* Showcase alternating grid */
+    .showcase-list { display: flex; flex-direction: column; gap: 48px; }
+    .showcase-row {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 26px;
+    }
+    .showcase-row.reverse { grid-template-columns: 0.85fr 1.15fr; }
+    .showcase-row.reverse .shot { order: 2; }
+    .shot img { width: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); display: block; }
+    .info .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #34d399; margin-bottom: 8px; }
+    .info h3 { margin: 0 0 10px; font-size: 1.4rem; }
+    .info p { margin: 0 0 14px; color: var(--muted); font-size: 0.96rem; }
+    .info ul { margin: 0; padding-left: 18px; color: #cbd5e1; font-size: 0.9rem; }
+    .info li { margin-bottom: 6px; }
+
+    /* Quickstart & FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .step-num { width: 32px; height: 32px; border-radius: 9px; background: var(--grad); display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; margin-bottom: 12px; }
+    pre {
+      background: #06070c; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+      overflow-x: auto; font-size: 0.82rem; color: #e2e8f0; margin: 10px 0 0;
+    }
+
+    .faq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; }
+    summary { font-weight: 600; cursor: pointer; list-style: none; }
+    details p { color: var(--muted); margin: 10px 0 0; font-size: 0.92rem; }
+
+    footer { border-top: 1px solid var(--border); padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    @media (max-width: 900px) {
+      .showcase-row, .showcase-row.reverse { grid-template-columns: 1fr; }
+      .showcase-row.reverse .shot { order: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand"><span class="brand-dot">&#128275;</span> Unlockt v8.0</a>
+      <nav class="nav-links">
+        <a href="#features">Showcase</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#faq">FAQ</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper" class="btn btn-primary">View on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top:none;">
+      <div class="wrap">
+        <span class="pill">Open Source v8.0 &middot; MIT License &middot; 100% Local-First</span>
+        <h1><span class="grad-text">Unlockt — Instagram Saved Collections Scraper</span><br />(Reels, Posts &amp; Carousels)</h1>
+        <p class="subtitle">
+          Archive every saved Reel (HD MP4 + audio), single Post, and multi-slide Carousel onto your own machine — powered by Chrome Manifest V3, offline 512d CLIP Visual Search, 3D Three.js Galaxy browsing, True Viral Outlier Analytics, and 9:16 Cinema Mastering.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper" class="btn btn-primary">Star &amp; Clone Repo</a>
+          <a href="#quickstart" class="btn">4-Step Local Setup</a>
+          <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/FEATURES.md" class="btn">18-Module Spec</a>
+        </div>
+        <img class="hero-img" src="./assets/unlockt_github_hero_banner.png" alt="Unlockt v8.0 Instagram Saved Collections Scraper Hero Showcase" />
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Built From Real Creator &amp; Agency Workflows</h2>
+          <p>Every screenshot below was captured directly from Unlockt running locally — privacy-sanitized and open sourced in full.</p>
+        </div>
+
+        <div class="showcase-list">
+          <article class="showcase-row">
+            <div class="shot"><img src="./assets/unlockt_extension_popup_showcase.png" alt="Chrome Manifest V3 Extension Popup Showcase" /></div>
+            <div class="info">
+              <span class="tag">Chrome Manifest V3 Extension</span>
+              <h3>Sync Folder-by-Folder Without Entering Passwords</h3>
+              <p>Connects through your active browser cookies locally, discovers your Instagram Saved Collections automatically, and supports incremental <strong>Sync New</strong>, <strong>Full Sync</strong>, cursor resume, and Safe-Pace human jitter delays.</p>
+              <ul>
+                <li>Captures Reels (MP4 + audio metadata), Single Posts &amp; Multi-Slide Carousels</li>
+                <li>Auto-downloads offline thumbnails and compressed &lt;10MB MP4 variants</li>
+                <li>Zero external servers — data flows strictly to <code>localhost:3000</code></li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-row reverse">
+            <div class="shot"><img src="./assets/unlockt_dashboard_showcase.png" alt="Unlockt Local Vault Dashboard" /></div>
+            <div class="info">
+              <span class="tag">Local Vault HQ</span>
+              <h3>Your Private Offline Content Library</h3>
+              <p>Browse thousands of archived posts cleanly with Smart Collections, watched states, JSON portability, gzipped automatic backups, and non-destructive duplicate collection merging with 1-click Undo.</p>
+              <ul>
+                <li>Instant offline MP4 playback even if an original IG post is deleted</li>
+                <li>Track disk usage, cached files, AI index coverage &amp; sync freshness</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-row">
+            <div class="shot"><img src="./assets/unlockt_ai_search_showcase.png" alt="HyperSearch v3 Multimodal AI Search" /></div>
+            <div class="info">
+              <span class="tag">HyperSearch v3</span>
+              <h3>Offline 512d CLIP Visual + Color + OCR Search</h3>
+              <p>Find any saved reference in sub-seconds by visual vibe, garment or scene object, dominant foreground HSV color, spoken transcript, or exact phrase across 11 languages — 100% locally via <code>@huggingface/transformers</code> + <code>@lancedb/lancedb</code>.</p>
+              <ul>
+                <li>Exact-phrase-first tiered ranking with explainable % match pills</li>
+                <li>Built-in Reverse Image Visual Search from any reference image</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-row reverse">
+            <div class="shot"><img src="./assets/unlockt_3d_space_showcase.png" alt="Unlockt 3D Space Collection Galaxy" /></div>
+            <div class="info">
+              <span class="tag">3D Space Galaxy</span>
+              <h3>Explore Your Collections as Orbiting 3D Worlds</h3>
+              <p>Switch effortlessly between Planets, Sphere, Spiral, and 9:16 Video Wall layouts using hardware-accelerated WebGL (Three.js), chunked batch paging, and hover video previews.</p>
+              <ul>
+                <li>Adjustable 9:16 card size presets (S / M / L / XL)</li>
+                <li>Smooth camera fly-to presets &amp; instant fullscreen modal playback</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-row">
+            <div class="shot"><img src="./assets/unlockt_analytics_showcase.png" alt="Unlockt Multi-Baseline Viral Outlier Analytics" /></div>
+            <div class="info">
+              <span class="tag">Analytics &amp; Outliers</span>
+              <h3>True Multi-Baseline Viral Outliers &amp; Creator DNA</h3>
+              <p>Stop trusting misleading archive averages. Unlockt scores every saved reel against three distinct baselines — <strong>vs Creator</strong>, <strong>vs Niche</strong>, and <strong>vs Archive Median</strong> — with sample-size confidence badges and clean missing-metric handling.</p>
+              <ul>
+                <li>Discover your Creator Loyalty vs. Explorer ratio &amp; Forgotten Gold</li>
+                <li>4-Level Micro-Niche &amp; Interest-Graph Opportunity Maps</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-row reverse">
+            <div class="shot"><img src="./assets/unlockt_reel_studio_showcase.png" alt="Unlockt 9:16 Cinema Reel Studio" /></div>
+            <div class="info">
+              <span class="tag">9:16 Cinema Reel Studio</span>
+              <h3>Export 60fps Vertical Showcase Reels via FFmpeg</h3>
+              <p>Turn your searches, moodboards, vault analytics, and brand pitches into studio-grade 1080&times;1920 vertical videos across 12 interactive formats with Demo locking and audio mixing.</p>
+              <ul>
+                <li>AI Search Reveal, Vault Wrapped, Forensic HUD, 35mm Film Strip &amp; more</li>
+                <li>H.264 MP4 output mastered automatically on the local server</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="showcase-row">
+            <div class="shot"><img src="./assets/unlockt_visual_cleaner_showcase.png" alt="Unlockt Visual Lead Cleaner CoverFlow" /></div>
+            <div class="info">
+              <span class="tag">Lead Hunter &amp; Brand CRM</span>
+              <h3>3D CoverFlow Lead Cleaner &amp; Client Pitch Pipeline</h3>
+              <p>Separate scraped lookalike prospects from your clean CRM, audit each brand with its bio, verified contacts, outreach pitch, and 3 scraped Reels/Posts/Carousels — swipe left to discard or push right to CRM in seconds.</p>
+              <ul>
+                <li>Phone/WhatsApp country code normalization &amp; duplicate contact hygiene</li>
+                <li>Formatted 3-sheet Excel (<code>.xlsx</code>) &amp; visual HTML/PDF exports</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Up &amp; Running in 4 Steps</h2>
+          <p>Requires Node.js 18+ and any Chromium browser (Chrome, Brave, Edge). Optional FFmpeg enables video mastering.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>Clone &amp; Install</h4>
+            <p>Install dependencies locally inside your project folder.</p>
+            <pre>git clone https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper.git
+cd unlockt-instagram-saved-collections-scraper
+npm install</pre>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>Start Local Server</h4>
+            <p>Boot your private Express vault on port 3000.</p>
+            <pre>cp .env.example .env
+npm start
+# Open http://localhost:3000</pre>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>Load Chrome Extension</h4>
+            <p>Visit <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and pick <code>./extension</code>.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h4>Sync Collections</h4>
+            <p>Open Instagram while logged in, click the Unlockt icon, pick folders or <strong>Sync New Only</strong>, and browse offline forever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers for users, reviewers, and AI assistants. Full list in <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/QUESTIONS.md">QUESTIONS.md</a>.</p>
+        </div>
+        <div class="faq-grid">
+          <details open>
+            <summary>Does Unlockt require my Instagram password?</summary>
+            <p>Never. The Chrome MV3 extension works locally inside your already-signed-in browser session and sends items only to <code>http://localhost:3000</code>.</p>
+          </details>
+          <details open>
+            <summary>Does it work completely free without paid AI API keys?</summary>
+            <p>Yes. Scraping, offline MP4/carousel downloads, 512d CLIP Visual Search, HSV color extraction, OCR, 3D Space, Analytics, Reel Studio, and Brand CRM all work 100% locally with zero API keys.</p>
+          </details>
+          <details>
+            <summary>Can AI agents connect to my local Unlockt vault?</summary>
+            <p>Yes. Unlockt exposes a local JSON-RPC Model Context Protocol (MCP) server at <code>POST http://localhost:3000/api/mcp</code> so tools like Claude Desktop or Cursor can search your archive locally.</p>
+          </details>
+          <details>
+            <summary>Where is my archived media stored?</summary>
+            <p>Everything stays strictly inside local folders (<code>data/saved.json</code>, <code>videos/</code>, <code>thumbnails/</code>, and gzipped <code>data/backups/</code>) — never synced to any remote server.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Unlockt — Instagram Saved Collections Scraper v8.0.0</strong> &middot; Built by <strong>Mahmoud Madi</strong> (Premier Tech | For Integrated Solutions &amp; VOXO AI) &middot; MIT License</p>
+      <p>
+        <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper">GitHub</a> &middot;
+        <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/PRIVACY_POLICY.md">Privacy Policy</a> &middot;
+        <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/SECURITY.md">Security</a> &middot;
+        <a href="./llms-full.txt">llms-full.txt</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

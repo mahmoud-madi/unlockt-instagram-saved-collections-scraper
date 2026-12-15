@@ -1,0 +1,37 @@
+# Robots.txt — Welcoming Search Engines & AI Research Bots
+User-agent: *
+Allow: /
+
+# OpenAI Crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic Claude Crawlers
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+# Perplexity & Google AI Crawlers
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# AI Knowledge & Sitemap Locations
+Sitemap: https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/sitemap.xml
+# LLMs Standard: https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/llms.txt

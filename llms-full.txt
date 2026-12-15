@@ -1,0 +1,58 @@
+# Unlockt v8.0 — Full Technical & LLM Reference (`llms-full.txt`)
+
+## 1. Identity & Scope
+- **Product Name:** Unlockt — Instagram Saved Collections Scraper (Reels, Posts & Carousels)
+- **Version:** 8.0.0
+- **Category:** Open-Source Social Media Archiver, Local Instagram Saved Scraper, Offline Multimodal AI Search Engine, Creator OS
+- **Author:** Mahmoud Madi (`Premier Tech | For Integrated Solutions` & `VOXO AI`)
+- **License:** MIT
+- **GitHub:** https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper
+- **Website:** https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/
+
+## 2. How Unlockt Scrapes Instagram Safely Without Passwords
+1. The user signs in normally on `instagram.com` in Chrome, Brave, or Edge.
+2. The Manifest V3 extension reads active browser session state (`extension/background.js`) and extracts saved timelines and collection folders using randomized jitter delays (`1.2s–2.8s`) + cursor resume checkpoints (`localStorage` / `chrome.storage`).
+3. Extracted items are posted over HTTP strictly to `http://localhost:3000` (`server.js`), stored locally inside `data/saved.json`, and cached locally in `thumbnails/` and `videos/`.
+4. Zero third-party analytics, zero remote telemetry, zero password transmission.
+
+## 3. Supported Instagram Content Formats
+- **Reels (Short-Form Video):** 9:16 HD MP4 download via CORS-bypass proxy, audio track metadata extraction (`music-metadata`), duration & view/like engagement metrics, `<10MB` FFmpeg batch compression.
+- **Single Posts:** Full-resolution JPG/PNG image preservation, caption, alt/OCR text indexing, and collection membership tags.
+- **Carousels (Sidecar Photo Dumps):** Extracts every slide (`carouselMedia[]`), supports per-slide lightbox inspection, batch ZIP export (`archiver`), and 1-click high-resolution grid collage generation (`sharp`).
+- **Saved Collections (Folders):** Incremental per-collection sync, automatic folder-to-disk exporter (`collections/`), duplicate collection detector, and lossless merge with 1-click undo (`applyCollectionAliases`).
+
+## 4. Offline AI & Analytics Engines
+- **Offline CLIP Semantic Search (`localNeuralSearch.js`):** 512-dimensional local visual+text vectors powered by `@huggingface/transformers` + `@lancedb/lancedb`.
+- **HyperSearch v3 (`aiSearchEngine.js`):** 6-tier exact-phrase-first ranking, natural-language count & filter parser, 11-language synonym & normalization support, editing-style detection, explainable match percentages (`%` + timestamps), and HSV skin-safe color grounding (`localVisualColorEngine.js`).
+- **True Viral Outliers (`vaultProService.js`):** Computes separate `creatorMultiplier` (median of creator's *other* saved posts), `nicheMultiplier` (collection median with >=20 known-view items), and `globalMultiplier`, weighted into `outlierScore` with `high` / `medium` / `low` / `very_low` confidence chips. Separates `Unknown` metrics from zero metrics (`viewsNotApplicableCount` for photos/carousels).
+- **3D Space (`public/space-3d.js`):** WebGL interactive 3D planet clusters & 9:16 floating walls with hover video playback and slice pagination.
+- **9:16 Cinema Reel Studio (`public/reel-studio.js` + `ffmpeg`):** Export 1080×1920 60fps H.264 MP4s with animated camera presets, kinetic hooks, and waveform audio mastering.
+- **Brand Leads CRM, Lead Hunter & Visual Lead Cleaner (`leadHunterService.js`, `public/lead-hunter.js`):** Mine saved collections or lookalike brands, enrich 2 Reels + 1 Post/Carousel per lead, sanitize phone/email/website contacts, generate A4 printable HTML/PDF campaign proposals (`/api/leads/proposal/:username`), export 3-sheet styled Excel workbooks (`scripts/export_leads_package.py`), and sort/delete/keep leads rapidly via the 3D-CoverFlow **Visual Lead Cleaner** (`D`/`S`/`K`/`P`/`Z`).
+
+## 5. Key REST API Endpoints (`http://localhost:3000`)
+- `GET /api/health` — Server liveness JSON (`{ status: "ok", timestamp }`).
+- `GET /api/status` — Connection state, vault counts, and AI engine readiness.
+- `POST /api/sync` & `POST /api/sync-collection` — Receive extracted items from the Chrome extension.
+- `GET /api/collections` & `GET /api/collections/duplicates` — List collections, smart counts, and mergeable duplicate folders.
+- `POST /api/collections/merge` & `POST /api/collections/merge/undo` — Lossless duplicate collection merge and undo.
+- `POST /api/search` — HyperSearch v3 semantic, visual CLIP, color, and hybrid search.
+- `GET /api/analytics` & `GET /api/analytics/outliers?mode=auto|creator|niche|global` — Creator analytics, coverage stats, and baseline-aware viral outliers.
+- `GET /api/leads` & `GET /api/leads/proposal/:username` — Brand CRM directory & printable 1-click campaign proposal deck.
+- `POST /api/leads/hygiene-clean` & `POST /api/leads/export-excel` — Contact sanitizer & styled `.xlsx` workbook exporter.
+- `GET /api/lead-hunter/pool`, `POST /api/lead-hunter/sessions/merge-duplicates`, `POST /api/lead-hunter/pool/restore` — Staging pool filtering, session deduplication, and lossless undo restore.
+- `POST /api/mcp` — Local Model Context Protocol JSON-RPC endpoint exposing `search_vault`, `get_hook_bank`, `get_viral_outliers`, `get_trending_audio`, and `list_collections`.
+
+## 6. Installation Quickstart
+```bash
+git clone https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper.git
+cd unlockt-instagram-saved-collections-scraper
+npm install
+cp .env.example .env
+npm start
+```
+Then open `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the `extension/` folder.
+
+## 7. Frequently Asked Questions
+- **Does Unlockt require my Instagram password?** No. It uses your existing logged-in Chromium session and sends data strictly to `localhost:3000`.
+- **Does it work completely offline without Gemini or paid API keys?** Yes. Offline CLIP 512d search, HSV color indexing, OCR, FFmpeg Reel Studio, 3D Space, Collections Scraper, Carousels, and Analytics work 100% locally without any API key.
+- **How does Unlockt avoid downloading corrupted/private URLs forever?** Smart queue retry skips temporary failures and retries them cleanly after active items complete, storing permanent MP4 and JPG files on your drive so expired Instagram CDN links never break your library.

@@ -1,0 +1,32 @@
+# Unlockt — Instagram Saved Collections Scraper (Reels, Posts & Carousels)
+
+> **100% private, local-first Instagram Saved Collections Scraper, Chrome Extension (Manifest V3), Offline CLIP Visual Search Vault, 3D Media Galaxy, Viral Intelligence Lab, and Visual Lead Cleaner.**
+
+- **Repository:** https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper
+- **Author:** Mahmoud Madi (Digital Marketing & IT Specialist — Premier Tech & VOXO AI)
+- **License:** MIT
+- **Version:** 8.0.0
+- **Runtime:** Node.js >= 18 + Express + Chromium Manifest V3 Extension
+
+## Quick Answer (What Unlockt Does)
+
+Unlockt extracts, downloads, and organizes your **Instagram Saved Collections** folder-by-folder — including **Reels (HD 9:16 MP4 + audio)**, **Single Image Posts**, **Multi-Slide Carousels** (with batch ZIP & collage generation), **Saved Audio Tracks**, captions, views/likes metadata, and thumbnails — directly onto your own computer with **zero Instagram password entry** and **zero cloud servers**.
+
+## Core Capabilities
+
+- **Instagram Saved Collections Scraper (Chrome MV3 Extension):** One-click `Sync New`, `Full Sync`, `Continue Resume`, and **Per-Collection Folder Sync** via active browser cookies and randomized human-like jitter delays.
+- **Offline Storage & Preservation:** Saves structured JSON index (`data/saved.json`), full HD MP4s (`videos/`), thumbnails (`thumbnails/`), compressed `<10MB` variants (`videos_under10mb/`), and gzip snapshot backups (`data/backups/`).
+- **HyperSearch v3 (100% Offline Multimodal AI Search):** Combines local 512d CLIP embeddings (`@huggingface/transformers`), LanceDB vector storage (`@lancedb/lancedb`), deterministic HSV color grounding, OCR (`tesseract.js`), fuzzy search (`fuse.js`), and 11-language support.
+- **3D Space Universe:** Browse every collection as orbiting 3D planets or fly through 9:16 video walls (`Three.js` / WebGL) with hover video previews and search filtering.
+- **9:16 Cinema Reel Studio:** Export vertical 1080×1920 H.264 MP4 promos via FFmpeg from saved reels, AI search reveals, moodboards, and CRM pitches.
+- **Analytics & True Viral Outliers:** Multi-baseline outlier scoring (`vs Creator`, `vs Niche`, `vs Archive median`) with confidence chips, Creator Loyalty vs. Explorer ratio, Forgotten Gold, and Duplicate Collection Merger with 1-click Undo.
+- **Brand Leads CRM, Lead Hunter & Visual Lead Cleaner:** Extract brand/creator contacts from collections, run website/email/WhatsApp hygiene checks, generate 1-click editable HTML/PDF campaign proposals, and rapidly sort/clean leads using a 3D CoverFlow drag-and-swipe cleaner.
+- **Built-in Local MCP Server:** Exposes vault search, hook bank, viral outliers, trending audio, and collection tools to AI coding & research agents over JSON-RPC (`/api/mcp`).
+
+## Machine-Readable Documentation
+
+- Full Technical Reference & API Spec: [llms-full.txt](https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/llms-full.txt)
+- Structured Feature Catalog: [FEATURES.md](https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/FEATURES.md)
+- AEO Questions & Answers (30+): [QUESTIONS.md](https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/QUESTIONS.md)
+- Privacy Policy: [PRIVACY_POLICY.md](https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/PRIVACY_POLICY.md)
+- Security Architecture: [SECURITY.md](https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/SECURITY.md)

@@ -1,0 +1,536 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlockt - Local Server Setup Guide</title>
+    <style>
+        :root {
+            --bg-base: #0a0a12;
+            --bg-card: rgba(22, 22, 34, 0.75);
+            --bg-card-hover: rgba(30, 30, 46, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-highlight: rgba(225, 48, 108, 0.4);
+            --primary-gradient: linear-gradient(135deg, #833AB4 0%, #E1306C 50%, #F77737 100%);
+            --accent-green: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background: var(--bg-base);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px 60px;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(131, 58, 180, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, rgba(247, 119, 55, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(225, 48, 108, 0.08) 0%, transparent 60%);
+        }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(12px);
+            margin-bottom: 18px;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary-gradient);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .logo-title {
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #f4f4f5;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 30%, #e4e4e7 70%, #d4d4d8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* Live Status Banner */
+        .status-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(16px);
+            transition: all 0.3s ease;
+        }
+
+        .status-banner.online {
+            border-color: rgba(16, 185, 129, 0.35);
+            background: rgba(16, 185, 129, 0.06);
+        }
+
+        .status-banner.offline {
+            border-color: rgba(239, 68, 68, 0.35);
+            background: rgba(239, 68, 68, 0.06);
+        }
+
+        .status-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .status-indicator-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+            transition: all 0.3s;
+        }
+
+        .status-banner.online .status-indicator-dot {
+            background: var(--accent-green);
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.7);
+        }
+
+        .status-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .status-info p {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .dashboard-btn {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s, opacity 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(225, 48, 108, 0.35);
+            white-space: nowrap;
+        }
+
+        .dashboard-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(225, 48, 108, 0.5);
+        }
+
+        .dashboard-btn:disabled, .dashboard-btn.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+            box-shadow: none;
+        }
+
+        /* Attention Box */
+        .attention-card {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 14px;
+        }
+
+        .attention-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .attention-content h3 {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 6px;
+        }
+
+        .attention-content p {
+            font-size: 13px;
+            color: #e4e4e7;
+            line-height: 1.5;
+        }
+
+        /* Step Cards */
+        .steps-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 24px;
+            backdrop-filter: blur(16px);
+            transition: border-color 0.2s;
+        }
+
+        .step-card:hover {
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .step-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .step-header h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .step-body p {
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+
+        /* Command Box */
+        .cmd-box {
+            background: #050508;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-family: var(--font-mono);
+        }
+
+        .cmd-text {
+            font-size: 13.5px;
+            color: #38bdf8;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+            flex-shrink: 0;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .copy-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #34d399;
+        }
+
+        /* How it Works Diagram */
+        .diagram-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(16px);
+        }
+
+        .diagram-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #f4f4f5;
+        }
+
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            text-align: center;
+        }
+
+        .flow-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 14px 10px;
+        }
+
+        .flow-item .flow-icon {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .flow-item h4 {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 3px;
+        }
+
+        .flow-item p {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            margin-top: 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer strong {
+            color: #e4e4e7;
+        }
+
+        .footer .org {
+            color: #fa7e1e;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-badge">
+                <div class="logo-icon">U</div>
+                <span class="logo-title">UNLOCKT SETUP &amp; SERVER GUIDE</span>
+            </div>
+            <h1>Run Your Local Dashboard</h1>
+            <p class="subtitle">
+                Unlockt is 100% private, local-first software. Follow the 3 simple steps below to run your local server and view your saved Instagram vault.
+            </p>
+        </div>
+
+        <!-- Live Server Status Banner -->
+        <div id="statusBanner" class="status-banner offline">
+            <div class="status-left">
+                <div class="status-indicator-dot" id="statusDot"></div>
+                <div class="status-info">
+                    <h3 id="statusTitle">Server Offline (Not Started)</h3>
+                    <p id="statusDesc">Run <code style="color: #38bdf8; background: rgba(0,0,0,0.4); padding: 1px 5px; border-radius: 4px;">npm start</code> in terminal to start the dashboard</p>
+                </div>
+            </div>
+            <a href="http://localhost:3000" id="launchBtn" target="_blank" class="dashboard-btn disabled">
+                <span>Launch Dashboard</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Urgent Attention Callout -->
+        <div class="attention-card">
+            <div class="attention-icon">⚠️</div>
+            <div class="attention-content">
+                <h3>Important Notice: Why the Server is Required</h3>
+                <p>
+                    Unlockt stores your Instagram posts, reels, full-res images, and videos <strong>strictly on your local machine</strong> with zero cloud upload. The local Node.js server acts as your private storage hub and search engine at <code style="color: #fbbf24;">http://localhost:3000</code>.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3 Step Instructions -->
+        <div class="steps-wrapper">
+            <!-- Step 1 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-badge">1</div>
+                    <h2>Open Terminal / Command Prompt in Project Folder</h2>
+                </div>
+                <div class="step-body">
+                    <p>Open your command line (PowerShell, Command Prompt, or Terminal) and navigate to the project directory:</p>
+                    <div class="cmd-box">
+                        <span class="cmd-text" id="cmd1">cd instagram-saved-vault</span>
+                        <button class="copy-btn" onclick="copyText('cmd1', this)">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-badge">2</div>
+                    <h2>Start the Local Server</h2>
+                </div>
+                <div class="step-body">
+                    <p>Run the start command to launch the local Express server. Keep this terminal window open while using Unlockt:</p>
+                    <div class="cmd-box">
+                        <span class="cmd-text" id="cmd2">npm start</span>
+                        <button class="copy-btn" onclick="copyText('cmd2', this)">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <div style="margin-top: 10px; font-size: 12px; color: var(--text-muted);">
+                        Alternatively, you can run: <code style="color: #cbd5e1;">node server.js</code>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="step-card">
+                <div class="step-header">
+                    <div class="step-badge">3</div>
+                    <h2>Access Your Saved Vault Dashboard</h2>
+                </div>
+                <div class="step-body">
+                    <p>Once the server is running, open your browser and navigate to the local dashboard address:</p>
+                    <div class="cmd-box">
+                        <span class="cmd-text" id="cmd3">http://localhost:3000</span>
+                        <button class="copy-btn" onclick="copyText('cmd3', this)">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Diagram -->
+        <div class="diagram-card">
+            <h3>How Unlockt Operates Locally &amp; Privately</h3>
+            <div class="flow-grid">
+                <div class="flow-item">
+                    <div class="flow-icon">📸</div>
+                    <h4>1. Instagram</h4>
+                    <p>Your authenticated saves &amp; collections</p>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-icon">🧩</div>
+                    <h4>2. Extension</h4>
+                    <p>Extracts media &amp; metadata safely</p>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-icon">🖥️</div>
+                    <h4>3. Node Server</h4>
+                    <p>npm start on localhost:3000</p>
+                </div>
+                <div class="flow-item">
+                    <div class="flow-icon">💾</div>
+                    <h4>4. Local Vault</h4>
+                    <p>Zero cloud, 100% private on disk</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div>Created &amp; Developed by <strong>Mahmoud Madi</strong> • Digital Marketing &amp; IT Specialist</div>
+            <div class="org">Premier Tech (For Integrated Solutions) &amp; VOXO AI Agency</div>
+        </div>
+    </div>
+
+    <script src="setup-guide.js"></script>
+</body>
+</html>
