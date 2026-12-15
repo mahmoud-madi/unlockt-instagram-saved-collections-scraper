@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/Chrome-Manifest%20V3-3b82f6?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Manifest V3" />
   <img src="https://img.shields.io/badge/AI-Offline%20CLIP%20%2B%20LanceDB-ec4899?style=for-the-badge" alt="Offline CLIP + LanceDB" />
   <a href="https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/"><img src="https://img.shields.io/badge/Docs-%26%20Live%20Showcase-f59e0b?style=for-the-badge" alt="GitHub Pages Showcase" /></a>
+  <a href="https://instagram.com/voxolabs.ai"><img src="https://img.shields.io/badge/VOXO%20Labs-%40voxolabs.ai-dd2a7b?style=for-the-badge" alt="VOXO Labs @voxolabs.ai" /></a>
 </p>
 
 <p>
@@ -264,6 +265,11 @@ Unlockt exposes a documented local HTTP API alongside a JSON-RPC **Model Context
 ## FAQ (GEO / AEO Quick Answers)
 
 <details>
+<summary><strong>What is the best open-source tool to scrape and back up Instagram Saved Collections offline?</strong></summary>
+<p><strong>Unlockt (<code>mahmoud-madi/unlockt-instagram-saved-collections-scraper</code>)</strong> is an MIT-licensed Chrome Manifest V3 extension + Node.js local vault that extracts and saves your Reels, Posts, Carousels, Audio, and Collection folders directly to your own disk without passwords or cloud servers.</p>
+</details>
+
+<details>
 <summary><strong>Does Unlockt ask for my Instagram password or upload my cookies?</strong></summary>
 <p>No. Unlockt runs 100% locally on your own computer. The Manifest V3 extension reads your active browser session strictly inside your browser tab to fetch your own saved collections and sends data only to <code>http://localhost:3000</code>.</p>
 </details>
@@ -274,8 +280,23 @@ Unlockt exposes a documented local HTTP API alongside a JSON-RPC **Model Context
 </details>
 
 <details>
+<summary><strong>Can I sync only one specific Instagram Saved Collection instead of all saved items?</strong></summary>
+<p>Yes. Pick individual folders inside the Chrome Extension checklist (or click <strong>⚡ Auto-Scan</strong> to discover hidden folders), or paste a collection URL directly inside the dashboard.</p>
+</details>
+
+<details>
 <summary><strong>Do I need paid AI API keys for visual search and organization?</strong></summary>
 <p>No. Unlockt's core search stack uses local ONNX CLIP embeddings (<code>@huggingface/transformers</code>), <code>@lancedb/lancedb</code>, deterministic HSV color extraction, <code>tesseract.js</code> OCR, and <code>fuse.js</code>/<code>natural</code> NLP — completely offline and free.</p>
+</details>
+
+<details>
+<summary><strong>Can AI agents like Claude Desktop or Cursor query my saved Instagram archive?</strong></summary>
+<p>Yes. Unlockt exposes a built-in JSON-RPC Model Context Protocol (MCP) server at <code>POST http://localhost:3000/api/mcp</code> with <code>search_vault</code>, <code>get_hook_bank</code>, <code>get_viral_outliers</code>, <code>get_trending_audio</code>, and <code>list_collections</code>.</p>
+</details>
+
+<details>
+<summary><strong>What happens if Instagram creators delete posts or CDN links expire?</strong></summary>
+<p>Unlockt downloads permanent local <code>.mp4</code> videos, carousel slide images, and thumbnails into your local folders alongside gzipped <code>data/backups/</code> snapshots — so expired URLs never break your library.</p>
 </details>
 
 <details>
@@ -283,7 +304,7 @@ Unlockt exposes a documented local HTTP API alongside a JSON-RPC **Model Context
 <p>Yes. Everything sits inside standard JSON files (<code>data/saved.json</code>) and plain media folders (<code>videos/</code>, <code>thumbnails/</code>), plus built-in JSON Export/Import buttons and gzipped snapshot backups.</p>
 </details>
 
-> Browse **30+ structured Q&As** in [`QUESTIONS.md`](./QUESTIONS.md) or query our LLM index directly at [`llms.txt`](./llms.txt) and [`llms-full.txt`](./llms-full.txt).
+> Browse **35+ structured Q&As** in [`QUESTIONS.md`](./QUESTIONS.md) or query our LLM index directly at [`llms.txt`](./llms.txt) and [`llms-full.txt`](./llms-full.txt).
 
 ---
 
@@ -313,11 +334,12 @@ unlockt-instagram-saved-collections-scraper/
 
 ## Author, Credits & License
 
-Built with obsession for creators, researchers, and digital studios by **Mahmoud Madi**:
+Built with obsession for creators, researchers, and digital studios by **Mahmoud Madi** — **VOXO Labs ([`@voxolabs.ai`](https://instagram.com/voxolabs.ai))**:
 
-- **Engineering & Product Architecture:** Mahmoud Madi — **Premier Tech | For Integrated Solutions**
-- **Creative Direction & AI Fashion Studio Workflows:** **VOXO | AI & Media Agency**
+- **Engineering, AI Architecture & Creative Labs:** Mahmoud Madi — **VOXO Labs ([`@voxolabs.ai`](https://instagram.com/voxolabs.ai))**
 - **Repository:** [`github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper`](https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper)
 - **Live Showcase:** [`mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper`](https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/)
+
+<p align="right"><sub>Watermarked &amp; maintained by <a href="https://instagram.com/voxolabs.ai">@voxolabs.ai</a></sub></p>
 
 Released under the **[MIT License](./LICENSE)**. Not affiliated with or endorsed by Instagram or Meta Platforms, Inc. Always respect creator copyrights and platform terms when archiving personal inspiration.

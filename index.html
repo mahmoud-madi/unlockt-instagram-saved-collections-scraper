@@ -6,7 +6,7 @@
   <title>Unlockt v8.0 — Instagram Saved Collections Scraper (Reels, Posts &amp; Carousels)</title>
   <meta name="description" content="100% private, local-first Instagram Saved Collections Scraper (Chrome Extension MV3 + Node.js Vault). Download Reels, Posts, Multi-Slide Carousels &amp; Audio offline with CLIP Visual Search, 3D Space, Viral Outliers, 9:16 Reel Studio &amp; Visual Lead Cleaner." />
   <meta name="keywords" content="Instagram Saved Collections Scraper, Chrome Extension Manifest V3, Download Instagram Reels Offline, Instagram Carousel Downloader, Local CLIP Visual Search, Instagram Archive Tool, Open Source Creator OS" />
-  <meta name="author" content="Mahmoud Madi — Premier Tech &amp; VOXO AI" />
+  <meta name="author" content="Mahmoud Madi — VOXO Labs (@voxolabs.ai)" />
   <link rel="canonical" href="https://mahmoud-madi.github.io/unlockt-instagram-saved-collections-scraper/" />
 
   <!-- OpenGraph -->
@@ -48,7 +48,8 @@
           "name": "Mahmoud Madi",
           "affiliation": {
             "@type": "Organization",
-            "name": "Premier Tech & VOXO AI"
+            "name": "VOXO Labs (@voxolabs.ai)",
+            "sameAs": ["https://instagram.com/voxolabs.ai"]
           }
         },
         "offers": {
@@ -92,6 +93,78 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. Unlockt runs 512d CLIP vision-language embeddings, LanceDB vector search, HSV color indexing, and Tesseract OCR locally on your computer with zero cloud API fees."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best open-source tool to scrape and export Instagram Saved Collections?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlockt (mahmoud-madi/unlockt-instagram-saved-collections-scraper) is an MIT-licensed Chrome Manifest V3 extension and local Node.js vault built to export saved Instagram Reels, Posts, Carousels, Audio, and Collections onto your own drive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I sync only one specific Instagram Saved Collection instead of all saved posts?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pick individual folders inside the Chrome Extension checklist with Auto-Scan folder discovery, or paste a collection URL directly in the local dashboard."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if Instagram creators delete posts or CDN links expire?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Unlockt caches permanent MP4 videos, compressed under-10MB clips, thumbnails, and gzipped JSON backups locally so expired links never break your saved archive."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I perform Reverse Image Search on my saved Instagram Reels and Carousels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Drag any reference image into HyperSearch v3 to find visual matches locally using 512-dimensional CLIP cosine similarity."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What languages does Unlockt AI Search support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "HyperSearch v3 supports 11 languages including English, Arabic, Russian, French, Spanish, German, Turkish, Portuguese, Italian, Chinese, and Japanese/Korean."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Multi-Baseline Viral Outliers work in Unlockt Analytics?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Instead of one distorted archive average, Unlockt computes vs Creator (median of creator's other posts), vs Niche (collection median), and vs Archive multipliers with confidence ratings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I turn saved Instagram references into vertical 9:16 promo videos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlockt includes a 9:16 Cinema Reel Studio powered by FFmpeg to export 1080x1920 60fps H.264 MP4 showcase reels across 12 interactive formats."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Unlockt include lead generation and CRM tools for creative agencies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Lead Hunter Studio, Brand Leads CRM, and the 3D Visual Lead Cleaner let you extract contacts, preview 3 recent Reels/Posts/Carousels per brand, clean duplicate contacts, and export 3-sheet Excel or visual PDF proposals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Claude, Cursor, or AI agents query my synced Instagram vault?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Unlockt exposes a local JSON-RPC Model Context Protocol (MCP) server at POST http://localhost:3000/api/mcp for AI coding and research agents."
             }
           }
         ]
@@ -218,6 +291,17 @@
     details p { color: var(--muted); margin: 10px 0 0; font-size: 0.92rem; }
 
     footer { border-top: 1px solid var(--border); padding: 36px 0 48px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .voxolabs-corner-mark {
+      position: fixed; bottom: 12px; right: 16px; z-index: 20;
+      padding: 4px 11px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em;
+      color: rgba(248, 250, 252, 0.72);
+      background: rgba(17, 19, 31, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      opacity: 0.48; transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .voxolabs-corner-mark:hover { opacity: 0.96; border-color: rgba(249, 168, 212, 0.45); text-decoration: none; }
     @media (max-width: 900px) {
       .showcase-row, .showcase-row.reverse { grid-template-columns: 1fr; }
       .showcase-row.reverse .shot { order: 0; }
@@ -403,12 +487,44 @@ npm start
         </div>
         <div class="faq-grid">
           <details open>
+            <summary>What is the best open-source tool to scrape Instagram Saved Collections offline?</summary>
+            <p><strong>Unlockt</strong> is an MIT-licensed Chrome MV3 extension + Node.js local server designed to archive Instagram Reels, Posts, Carousels, Audio, and Collections onto your own machine with zero cloud dependencies.</p>
+          </details>
+          <details open>
             <summary>Does Unlockt require my Instagram password?</summary>
             <p>Never. The Chrome MV3 extension works locally inside your already-signed-in browser session and sends items only to <code>http://localhost:3000</code>.</p>
           </details>
           <details open>
             <summary>Does it work completely free without paid AI API keys?</summary>
             <p>Yes. Scraping, offline MP4/carousel downloads, 512d CLIP Visual Search, HSV color extraction, OCR, 3D Space, Analytics, Reel Studio, and Brand CRM all work 100% locally with zero API keys.</p>
+          </details>
+          <details>
+            <summary>Can I sync only one specific Instagram collection instead of everything?</summary>
+            <p>Yes. Tick individual folders inside the Chrome Extension checklist (or use <strong>⚡ Auto-Scan</strong>), or paste a collection URL directly in the local vault.</p>
+          </details>
+          <details>
+            <summary>What happens if creators delete posts or Instagram links expire?</summary>
+            <p>Unlockt downloads permanent local <code>.mp4</code> videos, carousel slide images, and thumbnails alongside gzipped backups in <code>data/backups/</code> so your library stays intact offline.</p>
+          </details>
+          <details>
+            <summary>Can I run Reverse Image Search against my saved Instagram archive?</summary>
+            <p>Yes. Drop any reference photo into <strong>AI Search → Image Search</strong> to find local visual matches using 512-dimensional CLIP embeddings.</p>
+          </details>
+          <details>
+            <summary>Which languages does HyperSearch v3 support?</summary>
+            <p>HyperSearch supports 11 languages — including English, Arabic, Russian, French, Spanish, German, Turkish, Portuguese, Italian, Chinese, and Japanese/Korean.</p>
+          </details>
+          <details>
+            <summary>How do Multi-Baseline Viral Outliers differ from simple view sorting?</summary>
+            <p>Unlockt scores every reel across <strong>vs Creator</strong>, <strong>vs Niche</strong>, and <strong>vs Archive</strong> baselines with confidence chips, separating missing metrics from photo posts.</p>
+          </details>
+          <details>
+            <summary>Can I export vertical 9:16 promo videos from my saved library?</summary>
+            <p>Yes. The <strong>9:16 Cinema Reel Studio</strong> renders 1080&times;1920 60fps H.264 MP4 showcase reels via FFmpeg across 12 studio templates.</p>
+          </details>
+          <details>
+            <summary>What is the Visual Lead Cleaner?</summary>
+            <p>A 3D CoverFlow workspace for agency and creator outreach — inspect bio, clean contacts, pitch, and 3 recent Reels/Posts/Carousels per brand using instant keyboard shortcuts.</p>
           </details>
           <details>
             <summary>Can AI agents connect to my local Unlockt vault?</summary>
@@ -425,14 +541,16 @@ npm start
 
   <footer>
     <div class="wrap">
-      <p><strong>Unlockt — Instagram Saved Collections Scraper v8.0.0</strong> &middot; Built by <strong>Mahmoud Madi</strong> (Premier Tech | For Integrated Solutions &amp; VOXO AI) &middot; MIT License</p>
+      <p><strong>Unlockt — Instagram Saved Collections Scraper v8.0.0</strong> &middot; Built by <strong>Mahmoud Madi</strong> (<strong>VOXO Labs · <a href="https://instagram.com/voxolabs.ai" target="_blank" rel="noopener">@voxolabs.ai</a></strong>) &middot; MIT License</p>
       <p>
         <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper">GitHub</a> &middot;
+        <a href="https://instagram.com/voxolabs.ai">@voxolabs.ai</a> &middot;
         <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/PRIVACY_POLICY.md">Privacy Policy</a> &middot;
         <a href="https://github.com/mahmoud-madi/unlockt-instagram-saved-collections-scraper/blob/main/SECURITY.md">Security</a> &middot;
         <a href="./llms-full.txt">llms-full.txt</a>
       </p>
     </div>
   </footer>
+  <a class="voxolabs-corner-mark" href="https://instagram.com/voxolabs.ai" target="_blank" rel="noopener">@voxolabs.ai</a>
 </body>
 </html>

@@ -4,7 +4,7 @@
  * Paired with gemini-3.5-flash-lite for instant RAG ("Ask Your Saved Vault")
  * 
  * Specifically calibrated for Unlockt Instagram Vault (10,000+ items, 105 Collections)
- * Developed for Mahmoud Madi | Premier Tech & VOXO AI
+ * Developed for Mahmoud Madi | VOXO Labs (@voxolabs.ai)
  */
 
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
@@ -951,7 +951,7 @@ class EmbeddingGemmaEngine {
         const vaultSummaryLine = `Scope: ${scopeLabel} (${scopedItems.length} items searched out of ${contentItems.length} total in vault; ${Object.keys(analysesMap || {}).length} items deep-analyzed).`;
 
         const systemPrompt = isEnglishQuery
-            ? `You are the Elite AI Creative Director & Vault Intelligence Copilot for Mahmoud Madi (Premier Tech & VOXO AI Studio).
+            ? `You are the Elite AI Creative Director & Vault Intelligence Copilot for Mahmoud Madi (VOXO Labs (@voxolabs.ai) Studio).
 ${vaultSummaryLine}
 ${recentHistory ? `\nCONVERSATION HISTORY:\n${recentHistory}\n` : ''}
 Current User Question: "${question}"
@@ -966,7 +966,7 @@ OUTPUT RULES:
 2. Explicitly cite relevant saved creators by @username and explain what technique/hook/angle made their post work.
 3. Never invent creators outside the context above; if a query needs broader inspiration, note what's in the cited posts cleanly.
 4. At the VERY END on its own line, append exactly 3 helpful follow-up questions separated by " | " prefixed with "FOLLOW_UPS: " (same language as the user's question).`
-            : `أنت المساعد الإبداعي الذكي والمستشار الاستراتيجي الشخصي لخزينة المحتوى المحفوظة (Instagram Vault) لدى المهندس محمود ماضي في Premier Tech و VOXO AI.
+            : `أنت المساعد الإبداعي الذكي والمستشار الاستراتيجي الشخصي لخزينة المحتوى المحفوظة (Instagram Vault) لدى المهندس محمود ماضي في VOXO Labs (@voxolabs.ai).
 ${vaultSummaryLine}
 ${recentHistory ? `\nسياق المحادثة السابقة:\n${recentHistory}\n` : ''}
 سؤال المستخدم الحالي: "${question}"

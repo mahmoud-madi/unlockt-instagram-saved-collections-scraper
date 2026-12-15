@@ -1,7 +1,7 @@
 ﻿#!/bin/bash
 echo "================================================================"
 echo "          UNLOCKT - INSTAGRAM SAVED VAULT & MEDIA STUDIO"
-echo "      Developed by Mahmoud Madi | Premier Tech & VOXO AI"
+echo "      Developed by Mahmoud Madi | VOXO Labs (@voxolabs.ai)"
 echo "================================================================"
 echo ""
 

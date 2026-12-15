@@ -19,7 +19,7 @@ async function syncCookiesToServer() {
  * Unlockt (v6.7) - Chromium Extension Background Service Worker
  * â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”
  * Developed by: Mahmoud Madi (Digital Marketing & IT Specialist)
- * Organizations: Premier Tech (For Integrated Solutions) & VOXO AI (AI & Media Agency)
+ * Organizations: VOXO Labs (@voxolabs.ai) (AI & Media Agency)
  * Purpose: Instagram GraphQL & REST API Saved Media Extraction Engine
  * License: MIT License (Open Source)
  * â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”

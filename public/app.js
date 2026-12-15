@@ -44,7 +44,7 @@ window.idToShortcode = idToShortcode;
  * Unlockt (v6.7) - Web Dashboard & Media Studio Core Engine
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  * Developed by: Mahmoud Madi (Digital Marketing & IT Specialist)
- * Organizations: Premier Tech (For Integrated Solutions) & VOXO AI (AI & Media Agency)
+ * Organizations: VOXO Labs (@voxolabs.ai) (AI & Media Agency)
  * Purpose: Local-First Instagram Saved Content Explorer, Collage Studio & Video Player
  * License: MIT License (Open Source)
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -3232,8 +3232,8 @@ Developed by: Mahmoud Madi
 Specialty:    Digital Marketing & IT Specialist
 
 Proudly Powered by:
-  • Premier Tech | For Integrated Solutions
-  • VOXO | AI & Media Agency
+  • VOXO Labs (@voxolabs.ai)
+  • VOXO Labs (@voxolabs.ai)
 
 --------------------------------------------------------------------------------
 ✨ ABOUT UNLOCKT:
@@ -3483,7 +3483,7 @@ function executeYtDlpDownload() {
 # Mahmoud Madi | Digital Marketing & IT Specialist
 #
 # POWERED BY:
-# Premier Tech | For Integrated Solutions & VOXO | AI & Media Agency
+# VOXO Labs (@voxolabs.ai) | AI & Media Agency
 # ==============================================================================
 # Generated: ${new Date().toLocaleString()}
 # Batch ${batchIndex + 1} of ${batches.length} (Total Reels in this batch: ${batch.length})
@@ -3522,7 +3522,7 @@ echo  UNLOCKT - INSTAGRAM REELS BULK DOWNLOADER
 echo  Your Instagram saves - extracted, organized, yours.
 echo.
 echo  Developed by: Mahmoud Madi ^| Digital Marketing ^& IT Specialist
-echo  Premier Tech ^| For Integrated Solutions ^& VOXO ^| AI ^& Media Agency
+echo  VOXO Labs (@voxolabs.ai) ^| For Integrated Solutions ^& VOXO ^| AI ^& Media Agency
 echo =====================================================================
 echo  Batch ${batchIndex + 1} of ${batches.length} (${batch.length} Reels)
 echo =====================================================================
@@ -3969,7 +3969,7 @@ Exported At:     ${new Date().toLocaleString()}
 Selected Slides: ${savedMediaCount} of ${item.carouselMedia.length} total slides
 
 Developed by: Mahmoud Madi | Digital Marketing & IT Specialist
-Premier Tech | For Integrated Solutions & VOXO | AI & Media Agency
+VOXO Labs (@voxolabs.ai) | AI & Media Agency
 ================================================================================
 `;
     zip.file('README.txt', readme);
@@ -7488,7 +7488,7 @@ function exportDiagLogs(format) {
                 version: '6.7',
                 developer: 'Mahmoud Madi | Digital Marketing & IT Specialist',
                 organizations: [
-                    'Premier Tech | For Integrated Solutions',
+                    'VOXO Labs (@voxolabs.ai)',
                     'VOXO | AI & Media Agency'
                 ]
             },
@@ -7517,7 +7517,7 @@ function exportDiagLogs(format) {
 👨‍💻 DEVELOPER & ENGINEERING ATTRIBUTION:
 --------------------------------------------------------------------------------
 Developed by:  Mahmoud Madi | Digital Marketing & IT Specialist
-Organizations: Premier Tech | For Integrated Solutions & VOXO | AI & Media Agency
+Organizations: VOXO Labs (@voxolabs.ai) | AI & Media Agency
 --------------------------------------------------------------------------------
 
 LOG ENTRIES:

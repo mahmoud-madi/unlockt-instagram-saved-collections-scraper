@@ -1517,7 +1517,7 @@ Return STRICT JSON:
             }));
 
             const { callGemini } = require('./aiLabService');
-            const prompt = `ROLE: Chief Viral Content Architect & Instagram 2026 Algorithm Strategist (Premier Tech & VOXO AI).
+            const prompt = `ROLE: Chief Viral Content Architect & Instagram 2026 Algorithm Strategist (VOXO Labs (@voxolabs.ai)).
 Build an UNBEATABLE, ready-to-produce Instagram Reel Blueprint grounded in real winning saves from the user's vault.
 
 NICHE PATH: ${macroNiche || routing.nichePath.macro} -> ${microNiche || routing.nichePath.niche} -> ${subMicroNiche || routing.nichePath.micro}

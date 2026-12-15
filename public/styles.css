@@ -2,7 +2,7 @@
  * Unlockt (v6.7) - Design System & Modern Dark Glassmorphism Stylesheet
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  * Developed by: Mahmoud Madi (Digital Marketing & IT Specialist)
- * Organizations: Premier Tech (For Integrated Solutions) & VOXO AI (AI & Media Agency)
+ * Organizations: VOXO Labs (@voxolabs.ai) (AI & Media Agency)
  * Purpose: Complete Modern UI/UX Design System, Animations & Responsive Tokens
  * License: MIT License (Open Source)
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -12516,6 +12516,20 @@ body.space3d-immersive-fs #space3dStage {
 }
 .an-overlap-row:hover {
     border-color: rgba(225, 48, 108, 0.45);
+}
+
+/* Subtle non-intrusive @voxolabs.ai corner watermark (never blocks clicks) */
+.voxolabs-watermark {
+    position: fixed;
+    bottom: 10px;
+    right: 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255, 255, 255, 0.24);
+    pointer-events: none;
+    user-select: none;
+    z-index: 4;
 }
 
 

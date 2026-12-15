@@ -17,7 +17,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: 'npm'
+
+      - name: Install system tools (FFmpeg & openpyxl)
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          fi
+          python3 -m pip install --quiet openpyxl
 
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -27,4 +33,3 @@ jobs:
 
       - name: Run unit & static integrity tests
         run: npm run test:unit
-

@@ -1,7 +1,7 @@
 /**
  * Unlockt (v6.7) - Chromium Extension Popup Controller
  * Developed by: Mahmoud Madi (Digital Marketing & IT Specialist)
- * Organizations: Premier Tech (For Integrated Solutions) & VOXO AI (AI & Media Agency)
+ * Organizations: VOXO Labs (@voxolabs.ai) (AI & Media Agency)
  * Purpose: Interactive State Manager, Local Server Health Gatekeeper & Sync Dispatcher
  * License: MIT License (Open Source)
  */

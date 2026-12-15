@@ -2,7 +2,7 @@
  * Unlockt (v6.7) - Instagram In-Page Content Script & HUD Bridge
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  * Developed by: Mahmoud Madi (Digital Marketing & IT Specialist)
- * Organizations: Premier Tech (For Integrated Solutions) & VOXO AI (AI & Media Agency)
+ * Organizations: VOXO Labs (@voxolabs.ai) (AI & Media Agency)
  * Purpose: Instagram Navigation Watcher & Quick Sync Overlay HUD
  * License: MIT License (Open Source)
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

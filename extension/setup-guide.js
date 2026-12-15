@@ -1,6 +1,6 @@
 ﻿/**
  * Unlockt Setup Guide - Client Script
- * Developed by: Mahmoud Madi | Premier Tech & VOXO AI
+ * Developed by: Mahmoud Madi | VOXO Labs (@voxolabs.ai)
  */
 
 function copyText(elementId, btn) {

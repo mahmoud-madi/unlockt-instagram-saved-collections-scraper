@@ -177,7 +177,7 @@ function addItemsToMoodboard(boardId, rawNodes = [], boardTitle = '') {
 
 function exportMoodboardHtml(board, agencyProfile = {}, opts = {}) {
     if (!board) throw new Error('Moodboard not found');
-    const brandName = agencyProfile.agencyName || 'VOXO AI & Premier Tech';
+    const brandName = agencyProfile.agencyName || 'VOXO Labs (@voxolabs.ai)';
     const reelNodes = (board.nodes || []).filter(n => n.kind === 'reel');
     const noteNodes = (board.nodes || []).filter(n => n.kind !== 'reel');
 
@@ -985,7 +985,7 @@ async function generateVoxoClientPitch(params = {}, items = [], analysesMap = {}
 </head>
 <body>
   <div class="hero">
-    <div class="badge">VOXO AI × Premier Tech · Custom Campaign Proposal</div>
+    <div class="badge">VOXO Labs · @voxolabs.ai · Custom Campaign Proposal</div>
     <h1>AI Studio Modeling &amp; UGC Shoot Pitch for ${escHtml(brandName)}</h1>
     <div class="sub">Prepared specifically for <b>${escHtml(brandHandle ? '@' + brandHandle : brandName)}</b> (${escHtml(niche)}): studio-grade AI modeling photoshoots &amp; UGC campaign Reels delivering ~90% photorealism and 80–90% garment/product fidelity without physical studio logistics.</div>
     <div class="swatches">${paletteHex.map(hx => `<span class="sw" style="background:${escHtml(hx)};" title="${escHtml(hx)}"></span>`).join('')}</div>

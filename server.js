@@ -2,7 +2,7 @@
  * Unlockt (v6.7) - Express Backend Server & API Gateway
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  * Developed by: Mahmoud Madi (Digital Marketing & IT Specialist)
- * Organizations: Premier Tech (For Integrated Solutions) & VOXO AI (AI & Media Agency)
+ * Organizations: VOXO Labs (@voxolabs.ai) (AI & Media Agency)
  * Purpose: 100% Private, Local-First Instagram Saved Content Ingestion, Proxy & Storage
  * License: MIT License (Open Source)
  * ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -2121,10 +2121,10 @@ app.get('/api/export', (req, res) => {
                 exportedAt: new Date().toISOString(),
                 developer: 'Mahmoud Madi | Digital Marketing & IT Specialist',
                 organizations: [
-                    'Premier Tech | For Integrated Solutions',
+                    'VOXO Labs (@voxolabs.ai)',
                     'VOXO | AI & Media Agency'
                 ],
-                credits: 'Developed by Mahmoud Madi | Digital Marketing & IT Specialist for Premier Tech | For Integrated Solutions & VOXO | AI & Media Agency',
+                credits: 'Developed by Mahmoud Madi | Digital Marketing & IT Specialist for VOXO Labs (@voxolabs.ai) | AI & Media Agency',
                 totalItems: content.length,
                 totalDownloads: (data.downloads || []).length,
                 totalLogs: (data.logs || []).length,
@@ -13535,7 +13535,7 @@ const httpServer = app.listen(PORT, () => {
 ║                                                              ║
 ║   👨‍💻 Developed by Mahmoud Madi                                ║
 ║      Digital Marketing & IT Specialist                       ║
-║   🏢 Premier Tech | For Integrated Solutions                 ║
+║   🏢 VOXO Labs (@voxolabs.ai)                 ║
 ║   🚀 VOXO | AI & Media Agency                                ║
 ║                                                              ║
 ║   Server running at: http://localhost:${PORT}                   ║

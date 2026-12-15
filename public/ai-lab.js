@@ -1,7 +1,7 @@
 // ==============================================================================
 // UNLOCKT - AI VIRAL LAB & 5-IN-1 REEL REMIX CLIENT CONTROLLER (v2.2.0)
 // REEL FORENSICS v2.0.0 Interactive Taxonomy & Master Viral Blender
-// Developed for Mahmoud Madi | Premier Tech & VOXO AI
+// Developed for Mahmoud Madi | VOXO Labs (@voxolabs.ai)
 // ==============================================================================
 
 (function () {

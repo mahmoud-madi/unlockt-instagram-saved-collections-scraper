@@ -1,7 +1,7 @@
 // ==============================================================================
 // UNLOCKT - REEL FORENSICS / MULTIMODAL VIRAL ANALYSIS AGENT
 // Inspired by Meta Ranking Framework & Reel Forensics Taxonomy v2.0.0
-// Developed for Mahmoud Madi | Premier Tech & VOXO AI
+// Developed for Mahmoud Madi | VOXO Labs (@voxolabs.ai)
 // ==============================================================================
 
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
@@ -302,7 +302,7 @@ async function analyzeReel(item, forceRefresh = false) {
         : (inputMode === 'keyframes_only' ? 'You only have 3 keyframes (0.5s, 1.5s, 3.0s). Do NOT invent what happens later; mark unknown parts as "غير متاح".'
             : (inputMode === 'thumbnail_only' ? 'You only have the cover image. Do NOT invent video content; mark unknown parts as "غير متاح".' : 'No visual input. Use only metadata and say what is unknown.'));
 
-    const prompt = `ROLE: Lead Video Forensics Scientist and Instagram algorithm reverse-engineer at Premier Tech & VOXO AI.
+    const prompt = `ROLE: Lead Video Forensics Scientist and Instagram algorithm reverse-engineer at VOXO Labs (@voxolabs.ai).
 Perform the deepest possible, evidence-based teardown of this Reel. ${inputNote}
 
 METADATA:
@@ -565,7 +565,7 @@ async function generateViralHooksAndScript(topic, allItems = [], options = {}) {
         faceless: 'Faceless B-Roll + Bold On-Screen Text + Voiceover format with fast visual transitions.'
     }[style] || 'Short-form Viral Reel (15–30s).';
 
-    const prompt = `ROLE: Elite Viral Hooks & Short-Form Script Architect at Premier Tech & VOXO AI Studio.
+    const prompt = `ROLE: Elite Viral Hooks & Short-Form Script Architect at VOXO Labs (@voxolabs.ai) Studio.
 Topic / Goal: "${cleanTopic}"
 ${niche ? `Niche / Industry: ${niche}` : ''}
 Language: ${langGuide}
@@ -665,7 +665,7 @@ async function remixReels(reelIds, allItems, userCustomGoal = '', options = {}) 
         faceless: 'Target Format: Faceless B-Roll + Dynamic Captions + AI Voiceover Reel.'
     }[format] || 'Target Format: High-Retention 15–30s Viral Reel.';
 
-    const prompt = `ROLE: You are the Chief Creative Officer and Viral Media Director at Premier Tech & VOXO AI.
+    const prompt = `ROLE: You are the Chief Creative Officer and Viral Media Director at VOXO Labs (@voxolabs.ai).
 You are given in-depth forensic analyses of ${selectedAnalyses.length} high-performing viral reels.
 Your mission is to engineer ONE MASTER VIRAL REEL (5-in-1 Fusion) that borrows the single strongest mechanism from each reel.
 
